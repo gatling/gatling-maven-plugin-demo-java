@@ -23,13 +23,12 @@ public class BasicSimulation extends Simulation {
   // Reference: https://docs.gatling.io/concepts/scenario/
   private static final ScenarioBuilder scenario = scenario("Scenario").exec(http("Session").get("/session"));
 
-  // Define assertions
-  // Reference: https://docs.gatling.io/concepts/assertions/
-  private static final Assertion assertion = global().failedRequests().count().lt(1L);
+  // Define SLOs
+  private static final Slo noErrors = slo.requests().errorCount().is(0);
 
   // Define injection profile and execute the test
   // Reference: https://docs.gatling.io/concepts/injection/
   {
-    setUp(scenario.injectOpen(atOnceUsers(vu))).assertions(assertion).protocols(httpProtocol);
+    setUp(scenario.injectOpen(atOnceUsers(vu))).slos(noErrors).protocols(httpProtocol);
   }
 }
